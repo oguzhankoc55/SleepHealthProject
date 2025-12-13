@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proje Hakkında</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .container { max-width: 960px; margin-top: 30px; }
+        .card-header { background-color: #343a40; color: white; }
+        .list-group-item { border: none; padding-left: 0; }
+        .tech-badge { font-size: 1rem; margin: 0.2rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+        <a class="navbar-brand" href="/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="d-inline-block align-text-top mr-2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            Uyku Sağlığı Tahmini
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Tahmin Yap</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/dashboard">Dashboard</a>
+                </li>
+                <li class="nav-item active">
+                    <a class="nav-link" href="/about">Proje Hakkında <span class="sr-only">(current)</span></a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="jumbotron bg-light text-center">
+            <h1 class="display-4">Proje Hakkında</h1>
+            <p class="lead">Bu sayfa, "Uyku Sağlığı Tahmin Projesi"nin amacını, kullanılan metodolojiyi ve teknolojileri detaylı bir şekilde açıklamaktadır.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-target mr-2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>Proje Amacı ve Veri Seti</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Amaç:</strong> Bu projenin temel amacı, kişilerin demografik bilgileri, yaşam tarzı alışkanlıkları ve temel sağlık metriklerini kullanarak makine öğrenmesi modelleri aracılığıyla uyku bozukluklarını (Uyku Apnesi, Uykusuzluk) veya sağlıklı uyku durumunu sınıflandırmaktır.</p>
+                        <hr>
+                        <p><strong>Veri Seti:</strong> Projede, Kaggle üzerinde yayınlanmış olan <a href="https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset" target="_blank">"Sleep Health and Lifestyle Dataset"</a> kullanılmıştır. Bu veri seti, yaş, cinsiyet, meslek, uyku süresi, uyku kalitesi, stres seviyesi ve tansiyon gibi çeşitli özellikleri içermektedir.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-tool mr-2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>Kullanılan Teknolojiler</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <span class="badge badge-primary tech-badge">Python</span>
+                        <span class="badge badge-secondary tech-badge">Flask</span>
+                        <span class="badge badge-success tech-badge">Scikit-learn</span>
+                        <span class="badge badge-info tech-badge">Pandas</span>
+                        <span class="badge badge-warning tech-badge">Numpy</span>
+                        <span class="badge badge-danger tech-badge">XGBoost</span>
+                        <span class="badge badge-light tech-badge border">LightGBM</span>
+                        <span class="badge badge-dark tech-badge">Bootstrap</span>
+                        <span class="badge badge-primary tech-badge">Chart.js</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Methodology -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Uygulanan Metodoloji</h3>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <h5>1. Veri Keşfi ve Ön İşleme</h5>
+                        <p>Modelin doğruluğunu ve performansını artırmak için ham veri üzerinde kapsamlı bir temizlik ve dönüşüm süreci uygulanmıştır.</p>
+                        <ul>
+                            <li><strong>Eksik Veri Yönetimi:</strong> <code>Sleep Disorder</code> sütunundaki boş değerler, "uyku bozukluğu olmayan" durumu temsil etmesi için "Uyku Bozukluğu Yok" kategorisi ile doldurulmuştur.</li>
+                            <li><strong>Hibrit Sınıf Dengesizliği Yönetimi:</strong> Modelin hem genel sınıf dağılımını öğrenmesi hem de mantıksal olarak tutarlı tahminler yapması için hibrit bir yaklaşım benimsenmiştir:
+                                <ul>
+                                    <li><strong>Kural Tabanlı Veri Artırımı:</strong> Modelin, 1 saat uyku gibi aşırı ancak mantıksal olarak bir uyku bozukluğuna işaret eden durumları doğru tahmin edebilmesi için, bu tür uç senaryoları temsil eden birkaç adet mantıksal sentetik veri eğitim setine manuel olarak eklenmiştir.</li>
+                                    <li><strong>SMOTE (Synthetic Minority Over-sampling Technique):</strong> Genel sınıf dengesizliğini gidermek amacıyla, azınlık sınıflarına (Insomnia, Sleep Apnea) ait sentetik yeni veriler üretilerek veri seti dengelenmiştir. Bu işlem, <code>imbalanced-learn</code> kütüphanesi kullanılarak eğitim pipeline'ına entegre edilmiştir.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Özellik Mühendisliği:</strong> Modelin daha iyi öğrenebilmesi için yeni özellikler türetilmiştir. Örneğin, <code>Blood Pressure</code> metni <code>Systolic</code> ve <code>Diastolic</code> olarak iki sayısal özelliğe ayrılmış, <code>Age</code> özelliğinden ise <code>Age Group</code> kategorisi oluşturulmuştur.</li>
+                            <li><strong>Veri Dönüşümü:</strong> Sayısal özellikler <code>StandardScaler</code> ile standartlaştırılmış, kategorik özellikler ise yapılarına göre (nominal veya ordinal) <code>OneHotEncoder</code> ve <code>OrdinalEncoder</code> kullanılarak makine öğrenmesi modellerinin işleyebileceği formata getirilmiştir.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <h5>2. Model Geliştirme ve Optimizasyon</h5>
+                        <p>Farklı yaklaşımları karşılaştırmak ve en iyi sonucu elde etmek amacıyla çeşitli sınıflandırma algoritmaları kullanılmıştır.</p>
+                        <ul>
+                            <li><strong>Model Çeşitliliği:</strong> Logistic Regression, Random Forest, Gradient Boosting, XGBoost ve LightGBM gibi hem temel hem de modern algoritmalar eğitilmiştir.</li>
+                            <li><strong>Hiperparametre Optimizasyonu:</strong> Her modelin performansını en üst düzeye çıkarmak için <code>GridSearchCV</code> tekniği ile en iyi hiperparametre setleri aranmıştır. Bu süreç, modellerin veri setine en uygun konfigürasyonla eğitilmesini sağlamıştır.</li>
+                            <li><strong>Performans Değerlendirme:</strong> Modeller, özellikle dengesiz veri setleri için güvenilir bir metrik olan <code>F1 Skoru</code>'na göre karşılaştırılmıştır. En yüksek F1 skorunu elde eden model, projenin nihai "en iyi modeli" olarak seçilmiştir.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <h5>3. Web Arayüzü ve Sunum</h5>
+                        <p>Eğitilen modelin pratik bir şekilde kullanılabilmesi ve proje sonuçlarının sunulabilmesi için interaktif bir web uygulaması geliştirilmiştir.</p>
+                        <ul>
+                            <li><strong>Web Çatısı:</strong> Uygulamanın arka planı (backend) Python tabanlı, hafif ve esnek bir web çatısı olan <strong>Flask</strong> ile oluşturulmuştur.</li>
+                            <li><strong>Kütüphane Entegrasyonu:</strong> Sınıf dengesizliği problemini çözmek için <strong>imbalanced-learn</strong> kütüphanesi, <code>scikit-learn</code> pipeline'ları ile entegre bir şekilde kullanılmıştır.</li>
+                            <li><strong>Kullanıcı Arayüzü:</strong> Kullanıcıların kendi verilerini girerek tahmin yapabildiği formlar ve sonuçların gösterildiği sayfalar <strong>Bootstrap</strong> kütüphanesi ile tasarlanmıştır.</li>
+                            <li><strong>Veri Görselleştirme:</strong> Proje kontrol panelindeki (dashboard) model performansı ve veri seti analiz grafikleri, <strong>Chart.js</strong> kütüphanesi kullanılarak dinamik ve interaktif bir şekilde oluşturulmuştur.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Model Descriptions -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Kullanılan Modellerin Açıklamaları</h3>
+            </div>
+            <div class="card-body">
+                {% for model_name, description in model_descriptions.items() %}
+                <h5>{{ model_name }}</h5>
+                <p>{{ description }}</p>
+                {% if not loop.last %}<hr>{% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

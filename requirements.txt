@@ -1,6 +1,15 @@
+# Core Data Science & ML
+numpy
 pandas
-scikit-learn
-joblib
-Flask
+scikit-learn==1.4.2
+imbalanced-learn==0.12.2
+
+# Gradient Boosting Models
 xgboost
 lightgbm
+
+# Web Framework
+Flask
+
+# Model Persistence
+joblib

@@ -3,190 +3,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tatlı Rüyalar - Uyku Analiziniz</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Uyku Sağlığı Tahmini</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <style>
-        body {
-            background-color: #0d1117; /* Koyu gri-mavi */
-            font-family: 'Lora', serif;
-            color: #ffffff; /* Beyaz */
-        }
-        .container {
-            max-width: 800px;
-        }
-        .header {
-            text-align: center;
-            margin-top: 4rem;
-            margin-bottom: 2rem;
-        }
-        .header h2 {
-            font-size: 3rem;
-            font-weight: bold;
-            color: #58a6ff; /* Açık mavi */
-        }
-        .header .lead {
-            color: #ffffff;
-        }
-        .card {
-            margin-top: 2rem;
-            background-color: #161b22; /* Daha koyu kart arka planı */
-            border: 1px solid #30363d;
-            border-radius: 15px;
-        }
-        .card-title {
-            color: #58a6ff;
-            font-weight: bold;
-        }
-        .form-label {
-            color: #ffffff;
-        }
-        .form-control, .form-select {
-            background-color: #0d1117;
-            color: #ffffff;
-            border: 1px solid #30363d;
-        }
-        .form-control:focus, .form-select:focus {
-            background-color: #161b22;
-            color: #ffffff;
-            border-color: #58a6ff;
-            box-shadow: 0 0 0 0.2rem rgba(88, 166, 255, 0.25);
-        }
-        .btn-primary {
-            background-color: #238636; /* Yeşilimsi düğme */
-            border-color: #238636;
-            color: #ffffff;
-            font-weight: bold;
-            transition: all 0.3s ease;
-        }
-        .btn-primary:hover {
-            background-color: #2ea043;
-            border-color: #2ea043;
-        }
-        .btn-secondary {
-            background-color: transparent;
-            border-color: #30363d;
-            color: #58a6ff;
-        }
-        .btn-secondary:hover {
-            background-color: #30363d;
-            color: #ffffff;
-        }
-        .prediction-card {
-            margin-top: 2rem;
-        }
-        .progress {
-            background-color: #30363d;
-        }
-        .progress-bar {
-            background-color: #238636;
-            color: white;
-            font-weight: bold;
-        }
-        .modal-content {
-            background-color: #161b22;
-            color: #ffffff;
-            border: 1px solid #30363d;
-        }
-        .modal-header, .modal-footer {
-            border-bottom-color: #30363d;
-            border-top-color: #30363d;
-        }
+        body { background-color: #f8f9fa; }
+        .container { max-width: 800px; }
+        .card-header { background-color: #007bff; color: white; }
+        .prediction-card { background-color: #e9ecef; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h2><i class="fas fa-moon me-3"></i>Tatlı Rüyalar - Uyku Analiziniz</h2>
-            <p class="lead">Sağlık verilerinizle uyku düzeninizi keşfedin ve olası uyku bozukluklarını tahmin edin.</p>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+        <a class="navbar-brand" href="/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="d-inline-block align-text-top mr-2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            Uyku Sağlığı Tahmini
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item active">
+                    <a class="nav-link" href="/">Tahmin Yap <span class="sr-only">(current)</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/dashboard">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/about">Proje Hakkında</a>
+                </li>
+            </ul>
         </div>
+    </nav>
 
-        <div class="card">
+    <div class="container">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h3 class="mb-0">Uyku Bozukluğu Tahmin Formu</h3>
+            </div>
             <div class="card-body">
-                <h5 class="card-title">Tahmin Formu</h5>
                 <form action="/predict" method="post">
-                    <div class="row">
-                        <div class="col-md-6 mb-3"><label for="Gender" class="form-label">Cinsiyet</label><select name="Gender" id="Gender" class="form-select" required><option value="Male">Erkek</option><option value="Female">Kadın</option></select></div>
-                        <div class="col-md-6 mb-3"><label for="Age" class="form-label">Yaş</label><input type="number" name="Age" id="Age" class="form-control" required></div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="Age">Yaş</label>
+                            <input type="number" class="form-control" id="Age" name="Age" value="{{ form_data.Age or '35' }}" required>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="Gender">Cinsiyet</label>
+                            <select id="Gender" name="Gender" class="form-control" required>
+                                <option value="Male" {% if form_data.Gender == 'Male' %}selected{% endif %}>Erkek</option>
+                                <option value="Female" {% if form_data.Gender == 'Female' %}selected{% endif %}>Kadın</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-6 mb-3"><label for="Occupation" class="form-label">Meslek</label><input type="text" name="Occupation" id="Occupation" value="Software Engineer" class="form-control" required></div>
-                        <div class="col-md-6 mb-3"><label for="Sleep Duration" class="form-label">Uyku Süresi (saat)</label><input type="number" step="0.1" name="Sleep Duration" id="Sleep Duration" class="form-control" required></div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="Sleep Duration">Uyku Süresi (saat)</label>
+                            <input type="number" step="0.1" class="form-control" id="Sleep Duration" name="Sleep Duration" value="{{ form_data['Sleep Duration'] or '7.2' }}" required>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="Quality of Sleep">Uyku Kalitesi (1-10)</label>
+                            <input type="number" class="form-control" id="Quality of Sleep" name="Quality of Sleep" value="{{ form_data['Quality of Sleep'] or '8' }}" required>
+                        </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-6 mb-3"><label for="Quality of Sleep" class="form-label">Uyku Kalitesi (1-10)</label><input type="number" name="Quality of Sleep" id="Quality of Sleep" class="form-control" required></div>
-                        <div class="col-md-6 mb-3"><label for="Physical Activity Level" class="form-label">Fiziksel Aktivite Seviyesi</label><input type="number" name="Physical Activity Level" id="Physical Activity Level" class="form-control" required></div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="Physical Activity Level">Fiziksel Aktivite Seviyesi (dakika/gün)</label>
+                            <input type="number" class="form-control" id="Physical Activity Level" name="Physical Activity Level" value="{{ form_data['Physical Activity Level'] or '60' }}" required>
+                        </div>
+                         <div class="form-group col-md-6">
+                            <label for="Stress Level">Stres Seviyesi (1-10)</label>
+                            <input type="number" class="form-control" id="Stress Level" name="Stress Level" value="{{ form_data['Stress Level'] or '5' }}" required>
+                        </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-6 mb-3"><label for="Stress Level" class="form-label">Stres Seviyesi (1-10)</label><input type="number" name="Stress Level" id="Stress Level" class="form-control" required></div>
-                        <div class="col-md-6 mb-3"><label for="BMI Category" class="form-label">Vücut Kitle İndeksi</label><select name="BMI Category" id="BMI Category" class="form-select" required><option value="Normal">Normal</option><option value="Overweight">Fazla Kilolu</option><option value="Obese">Obez</option><option value="Normal Weight">Normal Kilolu</option></select></div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="BMI Category">Vücut Kitle İndeksi Kategorisi</label>
+                            <select id="BMI Category" name="BMI Category" class="form-control" required>
+                                <option value="Normal" {% if form_data['BMI Category'] == 'Normal' %}selected{% endif %}>Normal</option>
+                                <option value="Overweight" {% if form_data['BMI Category'] == 'Overweight' %}selected{% endif %}>Fazla Kilolu</option>
+                                <option value="Obese" {% if form_data['BMI Category'] == 'Obese' %}selected{% endif %}>Obez</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Tansiyon (Sistolik / Diyastolik)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" placeholder="Sistolik" name="Systolic" value="{{ form_data.Systolic or '120' }}" required>
+                                <div class="input-group-prepend input-group-append">
+                                    <span class="input-group-text">/</span>
+                                </div>
+                                <input type="number" class="form-control" placeholder="Diyastolik" name="Diastolic" value="{{ form_data.Diastolic or '80' }}" required>
+                            </div>
+                        </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-6 mb-3"><label for="Blood Pressure" class="form-label">Kan Basıncı (ör. 120/80)</label><input type="text" name="Blood Pressure" id="Blood Pressure" class="form-control" required></div>
-                        <div class="col-md-6 mb-3"><label for="Heart Rate" class="form-label">Kalp Atış Hızı</label><input type="number" name="Heart Rate" id="Heart Rate" class="form-control" required></div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="Heart Rate">Kalp Atış Hızı (bpm)</label>
+                            <input type="number" class="form-control" id="Heart Rate" name="Heart Rate" value="{{ form_data['Heart Rate'] or '70' }}" required>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="Daily Steps">Günlük Adım Sayısı</label>
+                            <input type="number" class="form-control" id="Daily Steps" name="Daily Steps" value="{{ form_data['Daily Steps'] or '8000' }}" required>
+                        </div>
                     </div>
-                    <div class="mb-3"><label for="Daily Steps" class="form-label">Günlük Adım Sayısı</label><input type="number" name="Daily Steps" id="Daily Steps" class="form-control" required></div>
-                    <button type="submit" class="btn btn-primary w-100">Analiz Et</button>
+                    <div class="form-group">
+                        <label for="Occupation">Meslek</label>
+                        <select id="Occupation" name="Occupation" class="form-control" required>
+                            <option value="Software Engineer" {% if form_data.Occupation == 'Software Engineer' %}selected{% endif %}>Yazılım Mühendisi</option>
+                            <option value="Doctor" {% if form_data.Occupation == 'Doctor' %}selected{% endif %}>Doktor</option>
+                            <option value="Salesperson" {% if form_data.Occupation == 'Salesperson' %}selected{% endif %}>Satış Temsilcisi</option>
+                            <option value="Teacher" {% if form_data.Occupation == 'Teacher' %}selected{% endif %}>Öğretmen</option>
+                            <option value="Nurse" {% if form_data.Occupation == 'Nurse' %}selected{% endif %}>Hemşire</option>
+                            <option value="Engineer" {% if form_data.Occupation == 'Engineer' %}selected{% endif %}>Mühendis</option>
+                            <option value="Accountant" {% if form_data.Occupation == 'Accountant' %}selected{% endif %}>Muhasebeci</option>
+                            <option value="Lawyer" {% if form_data.Occupation == 'Lawyer' %}selected{% endif %}>Avukat</option>
+                            <option value="Manager" {% if form_data.Occupation == 'Manager' %}selected{% endif %}>Yönetici</option>
+                            <option value="Scientist" {% if form_data.Occupation == 'Scientist' %}selected{% endif %}>Bilim İnsanı</option>
+                            <option value="Sales Representative" {% if form_data.Occupation == 'Sales Representative' %}selected{% endif %}>Satış Temsilcisi</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Tahmin Et</button>
                 </form>
             </div>
         </div>
 
         {% if prediction_error %}
-        <div class="alert alert-danger mt-3" role="alert">
-            {{ prediction_error }}
+        <div class="alert alert-danger mt-4" role="alert">
+            <strong>Hata:</strong> {{ prediction_error }}
         </div>
         {% endif %}
 
         {% if predictions %}
-        <div class="card prediction-card">
+        <div class="card mt-4">
+            <div class="card-header">
+                <h3 class="mb-0">Tahmin Sonuçları</h3>
+            </div>
             <div class="card-body">
-                <h5 class="card-title">Tahmin Sonuçları</h5>
-                {% for p in predictions %}
+                {% for prediction in predictions %}
                 <div class="mb-2">
-                    <strong>{{ p.class_name }}:</strong> {{ "%.2f"|format(p.probability) }}%
-                    <div class="progress" style="height: 20px;">
-                        <div class="progress-bar" role="progressbar" style="width: {{ p.probability }}%;" aria-valuenow="{{ p.probability }}" aria-valuemin="0" aria-valuemax="100">{{ "%.0f"|format(p.probability) }}%</div>
+                    <strong>{{ prediction.class_name }}:</strong>
+                    <div class="progress">
+                        <div class="progress-bar {% if loop.first %}bg-success{% else %}bg-info{% endif %}" role="progressbar" style="width: {{ prediction.probability }}%;" aria-valuenow="{{ prediction.probability }}" aria-valuemin="0" aria-valuemax="100">
+                            {{ "%.2f"|format(prediction.probability) }}%
+                        </div>
                     </div>
                 </div>
                 {% endfor %}
             </div>
         </div>
         {% endif %}
-        
-        <div class="text-center mt-3 d-flex justify-content-center gap-2">
-             <button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modelInfoModal">
-                Mevcut Model Bilgileri
-            </button>
-            <a href="/results" class="btn btn-secondary btn-sm">Tüm Modelleri Karşılaştır</a>
-            <a href="/dashboard" class="btn btn-info btn-sm">Dashboard</a>
+
+        <div class="card mt-4 mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Mevcut Model Bilgileri</h5>
+            </div>
+            <div class="card-body">
+                {% if model_info and not model_info.error %}
+                    <p><strong>Kullanılan Model Dosyası:</strong> <code>{{ model_info.model_file }}</code></p>
+                    <p><strong>Model Tipi:</strong> <code>{{ model_info.model_type }}</code></p>
+                    <p><strong>Ön İşlemci:</strong> <code>{{ model_info.preprocessor_file }}</code></p>
+                    <p><strong>Model Adımları (Pipeline):</strong> <code>{{ model_info.model_steps }}</code></p>
+                {% else %}
+                    <p class="text-danger">Model bilgileri yüklenemedi.</p>
+                {% endif %}
+            </div>
         </div>
     </div>
 
-    <!-- Model Info Modal -->
-    <div class="modal fade" id="modelInfoModal" tabindex="-1" aria-labelledby="modelInfoModalLabel" aria-hidden="true">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="modelInfoModalLabel">Kullanılan Model Bilgileri</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            {% if model_info %}
-            <p><strong>Model Dosyası:</strong> {{ model_info.model_file }}</p>
-            <p><strong>Önişlemci Dosyası:</strong> {{ model_info.preprocessor_file }}</p>
-            <p><strong>Model Tipi:</strong> {{ model_info.model_type }}</p>
-            <p><strong>Model Adımları:</strong> {{ model_info.model_steps }}</p>
-            {% else %}
-            <p>Model bilgileri yüklenemedi.</p>
-            {% endif %}
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>
